@@ -1,6 +1,11 @@
 # Lottie Preview
 
-A beautiful, cross-platform desktop application for previewing Lottie animations on macOS and Windows. Built with Electron.js and lottie-web.
+A beautiful application for previewing Lottie animations, available in two versions:
+
+- 🖥️ **Desktop App** - Cross-platform Electron application for macOS and Windows
+- 🌐 **Web App** - Browser-based version that works without installation
+
+Choose the version that works best for you!
 
 ## Features
 
@@ -16,7 +21,22 @@ A beautiful, cross-platform desktop application for previewing Lottie animations
 - ℹ️ **About Section** - View app info, version, and developer credits
 - 🖥️ **Cross-Platform** - Works on both macOS and Windows
 
-## Installation
+## 🌐 Web Version (No Installation Required)
+
+**Try it now:** [Live Demo on GitHub Pages]
+
+The web version runs entirely in your browser with no installation needed. Perfect for:
+- Quick previews without downloading software
+- Using on any device with a modern browser
+- Sharing with team members instantly
+
+### Deploy Your Own
+
+Want to host your own instance? See [WEB_DEPLOYMENT.md](WEB_DEPLOYMENT.md) for detailed instructions on deploying to GitHub Pages.
+
+---
+
+## 🖥️ Desktop Version
 
 ### Prerequisites
 
@@ -112,21 +132,38 @@ Click the "About" button in the header to view:
 
 ```
 LottiePreview/
-├── main.js              # Electron main process
-├── preload.js           # Preload script for secure IPC
-├── index.html           # Main HTML file
-├── renderer.js          # Renderer process logic
-├── styles.css           # Application styles
-├── package.json         # Project configuration
-└── README.md           # This file
+├── web/                    # Web version (browser-based)
+│   ├── index.html         # Web app HTML
+│   ├── app.js             # Web app logic
+│   ├── styles.css         # Web app styles
+│   ├── .nojekyll          # GitHub Pages config
+│   └── README.md          # Web version docs
+├── .github/
+│   └── workflows/
+│       └── deploy.yml     # GitHub Pages deployment
+├── main.js                # Electron main process
+├── preload.js             # Preload script for secure IPC
+├── index.html             # Desktop app HTML
+├── renderer.js            # Desktop app renderer logic
+├── styles.css             # Desktop app styles
+├── package.json           # Project configuration
+├── WEB_DEPLOYMENT.md      # Web deployment guide
+└── README.md              # This file
 ```
 
 ## Technologies Used
 
+### Desktop Version
 - **Electron** - Cross-platform desktop application framework
 - **lottie-web** - Library for rendering Lottie animations
+- **JSZip** - For handling .lottie files
 - **Node.js** - JavaScript runtime
-- **HTML/CSS/JavaScript** - Frontend technologies
+
+### Web Version
+- **Pure JavaScript** - No frameworks, just vanilla JS
+- **lottie-web** - Animation rendering (via CDN)
+- **JSZip** - ZIP handling for .lottie files (via CDN)
+- **HTML5 File API** - For drag & drop and file loading
 
 ## Supported File Formats
 
