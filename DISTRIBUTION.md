@@ -56,7 +56,7 @@ git add .
 git commit -m "Initial commit - Lottie Preview v1.1.0"
 
 # Create repository on GitHub, then:
-git remote add origin https://github.com/YOUR_USERNAME/lottie-preview.git
+git remote add origin https://github.com/ferdous-mahmud/lottie-preview.git
 git branch -M main
 git push -u origin main
 ```
@@ -112,7 +112,7 @@ See [INSTALL.md](INSTALL.md) for detailed installation instructions.
 
 Share this URL with your colleagues:
 ```
-https://github.com/YOUR_USERNAME/lottie-preview/releases/latest
+https://github.com/ferdous-mahmud/lottie-preview/releases/latest
 ```
 
 **Pros:**

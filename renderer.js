@@ -17,6 +17,9 @@ const playIcon = document.getElementById('playIcon');
 const pauseIcon = document.getElementById('pauseIcon');
 const sidebar = document.getElementById('sidebar');
 const fileList = document.getElementById('fileList');
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutModal = document.getElementById('aboutModal');
+const closeAboutBtn = document.getElementById('closeAboutBtn');
 
 // File management
 let loadedFiles = []; // Array to store all loaded files
@@ -105,6 +108,48 @@ removeBtn.addEventListener('click', () => {
 // Clear all button handler
 clearAllBtn.addEventListener('click', () => {
   clearAllFiles();
+});
+
+// About button handler
+aboutBtn.addEventListener('click', () => {
+  aboutModal.classList.remove('hidden');
+});
+
+// Close about modal handlers
+closeAboutBtn.addEventListener('click', () => {
+  aboutModal.classList.add('hidden');
+});
+
+// Close modal when clicking overlay
+aboutModal.addEventListener('click', (e) => {
+  if (e.target === aboutModal || e.target.classList.contains('modal-overlay')) {
+    aboutModal.classList.add('hidden');
+  }
+});
+
+// Handle external links - open in system browser
+document.addEventListener('click', async (e) => {
+  const link = e.target.closest('a.external-link');
+  if (link) {
+    e.preventDefault();
+    const url = link.getAttribute('href');
+    if (url) {
+      try {
+        // Use Electron's shell to open in external browser
+        await window.electronAPI.openExternal(url);
+      } catch (error) {
+        console.error('Error opening external link:', error);
+      }
+    }
+  }
+});
+
+// Set current year for copyright
+document.addEventListener('DOMContentLoaded', () => {
+  const yearElement = document.getElementById('currentYear');
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 });
 
 // Play/Pause button handler
@@ -406,6 +451,14 @@ function hideError() {
 
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
+  // Escape - close modal or clear animation
+  if (e.code === 'Escape') {
+    if (!aboutModal.classList.contains('hidden')) {
+      aboutModal.classList.add('hidden');
+      return;
+    }
+  }
+  
   // Space bar - play/pause
   if (e.code === 'Space' && animation) {
     e.preventDefault();

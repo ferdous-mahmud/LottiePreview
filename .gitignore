@@ -32,3 +32,11 @@ Thumbs.db
 package-lock.json
 yarn.lock
 
+# Icon generation temporary files
+icon.iconset/
+icon.png
+
+# Keep the build directory but ignore its contents (for icons)
+!build/
+build/*
+!build/.gitkeep

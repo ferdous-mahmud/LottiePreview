@@ -4,7 +4,7 @@ A beautiful, cross-platform desktop application for previewing Lottie animations
 
 ## Features
 
-- 🎨 **Modern UI** - Beautiful, intuitive interface with dark theme
+- 🎨 **Modern Glass UI** - Beautiful, intuitive interface with glass morphism design
 - 🖱️ **Drag & Drop** - Simply drag and drop your Lottie files (single or multiple)
 - 📁 **File Browser** - Browse and select files using native file dialogs (multi-selection supported)
 - 📋 **File List** - Manage multiple files with an organized sidebar
@@ -13,6 +13,7 @@ A beautiful, cross-platform desktop application for previewing Lottie animations
 - ⚡ **Speed Control** - Adjust animation speed from 0.25x to 3x
 - 🔄 **Loop Toggle** - Enable or disable animation looping
 - ⌨️ **Keyboard Shortcuts** - Quick controls for better workflow
+- ℹ️ **About Section** - View app info, version, and developer credits
 - 🖥️ **Cross-Platform** - Works on both macOS and Windows
 
 ## Installation
@@ -91,11 +92,21 @@ npm run build
 ### Keyboard Shortcuts
 
 - `Space` - Play/Pause animation
+- `Escape` - Close About modal (or clear animation)
 - `Delete` or `Backspace` - Remove current file from list
 - `Arrow Up` - Navigate to previous file in list
 - `Arrow Down` - Navigate to next file in list
 - `Shift + Arrow Up` - Increase speed by 0.25x
 - `Shift + Arrow Down` - Decrease speed by 0.25x
+
+### About Section
+
+Click the "About" button in the header to view:
+- App version and information
+- Developer credits
+- List of features
+- Technologies used
+- License information
 
 ## Project Structure
 
@@ -164,13 +175,23 @@ MIT License - feel free to use this project for personal or commercial purposes.
 
 ## Credits
 
-- Built with [Electron](https://www.electronjs.org/)
-- Animations powered by [lottie-web](https://github.com/airbnb/lottie-web)
+### Developer
+**Ferdous Mahmud Akash**
+- GitHub: [@ferdous-mahmud](https://github.com/ferdous-mahmud)
+
+### Built With
+- [Electron](https://www.electronjs.org/) - Cross-platform desktop framework
+- [lottie-web](https://github.com/airbnb/lottie-web) - Animation rendering
+- [DotLottie](https://dotlottie.io/) - Compressed Lottie format support
 - Lottie format by [Airbnb](https://airbnb.design/lottie/)
 
 ## Contributing
 
 Contributions are welcome! Feel free to submit issues or pull requests.
+
+## License
+
+MIT License - © 2024 Ferdous Mahmud Akash
 
 ---
 
